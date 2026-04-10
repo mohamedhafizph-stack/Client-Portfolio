@@ -10,11 +10,17 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
-        :root { --accent: #3b82f6; --bg-dark: #050505; }
+        :root { 
+            --accent: #2563eb; 
+            --bg-white: #ffffff; 
+            --text-main: #1a1a1a;
+            --text-muted: #6b7280;
+            --border-light: #f3f4f6;
+        }
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: var(--bg-dark);
-            color: #e5e5e5;
+            background: var(--bg-white);
+            color: var(--text-main);
             overflow-x: hidden;
         }
 
@@ -22,16 +28,22 @@
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             background: 
-                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.03) 0%, transparent 40%);
             z-index: -1;
         }
 
         .glass-card { 
-            background: rgba(23, 23, 23, 0.4); 
-            backdrop-filter: blur(12px); 
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: #ffffff;
+            border: 1px solid var(--border-light);
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
+            border-color: var(--accent);
         }
         
         .nav-link-active::after {
@@ -42,35 +54,35 @@
         #profileSidebar { transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-blue-100">
 
     <div class="bg-mesh"></div>
 
-    <nav class="fixed top-0 w-full z-40 bg-black/60 backdrop-blur-xl border-b border-white/5">
+    <nav class="fixed top-0 w-full z-40 bg-white/80 backdrop-blur-xl border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
             
             <button onclick="toggleSidebar()" class="flex items-center gap-3 group text-left focus:outline-none">
-                <div class="p-[2px] bg-gradient-to-tr from-blue-600 to-indigo-400 rounded-full transition-all duration-500 group-hover:rotate-180 group-hover:shadow-[0_0_15px_rgba(59,130,246,0.3)]">
-                    <div class="bg-black rounded-full p-[1px]">
-                        <img src="https://ui-avatars.com/api/?name=Saleeq+Sidheek&background=0D0D0D&color=fff" 
+                <div class="p-[2px] bg-gradient-to-tr from-blue-600 to-indigo-400 rounded-full transition-all duration-500 group-hover:rotate-180">
+                    <div class="bg-white rounded-full p-[1px]">
+                        <img src="https://ui-avatars.com/api/?name=Saleeq+Sidheek&background=ffffff&color=1a1a1a" 
                              alt="S" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover">
                     </div>
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-bold tracking-tighter text-white text-sm sm:text-base uppercase leading-none">SALEEQ SIDHEEK</span>
-                    <span class="text-[7px] sm:text-[8px] text-zinc-500 font-bold tracking-[0.2em] uppercase mt-1 group-hover:text-blue-500 transition-colors">Portfolio 2026</span>
+                    <span class="font-bold tracking-tighter text-gray-900 text-sm sm:text-base uppercase leading-none">SALEEQ SIDHEEK</span>
+                    <span class="text-[7px] sm:text-[8px] text-gray-400 font-bold tracking-[0.2em] uppercase mt-1 group-hover:text-blue-600 transition-colors">Portfolio 2026</span>
                 </div>
             </button>
             
-            <div class="hidden md:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
-                <a href="/home" class="relative py-1 hover:text-white transition">About</a>
-                <a href="/experience" class="relative py-1 hover:text-white transition">Experience</a>
-                <a href="/qualifications" class="relative py-1 text-white nav-link-active">Qualifications</a>
-                <a href="/projects" class="relative py-1 hover:text-white transition">Projects</a>
-                <a href="/contact" class="text-white border border-zinc-700 px-6 py-2 rounded-full hover:bg-white hover:text-black transition-all">Connect Me</a>
+            <div class="hidden md:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
+                <a href="/home" class="relative py-1 hover:text-blue-600 transition">About</a>
+                <a href="/experience" class="relative py-1 hover:text-blue-600 transition">Experience</a>
+                <a href="/qualifications" class="relative py-1 text-gray-900 nav-link-active">Qualifications</a>
+                <a href="/projects" class="relative py-1 hover:text-blue-600 transition">Projects</a>
+                <a href="/contact" class="text-gray-900 border border-gray-200 px-6 py-2 rounded-full hover:bg-gray-900 hover:text-white transition-all">Connect Me</a>
             </div>
 
-            <button onclick="toggleSidebar()" class="md:hidden text-zinc-400">
+            <button onclick="toggleSidebar()" class="md:hidden text-gray-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
                 </svg>
@@ -78,58 +90,58 @@
         </div>
     </nav>
 
-    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[50] opacity-0 invisible transition-opacity duration-300"></div>
-    <div id="profileSidebar" class="fixed top-0 right-0 h-full w-full max-w-[320px] bg-zinc-900 z-[60] translate-x-full border-l border-white/5 p-8 shadow-2xl">
-        <button onclick="toggleSidebar()" class="absolute top-6 right-6 text-zinc-500 hover:text-white text-2xl">&times;</button>
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[50] opacity-0 invisible transition-opacity duration-300"></div>
+    <div id="profileSidebar" class="fixed top-0 right-0 h-full w-full max-w-[320px] bg-white z-[60] translate-x-full border-l border-gray-100 p-8 shadow-2xl">
+        <button onclick="toggleSidebar()" class="absolute top-6 right-6 text-gray-400 hover:text-black text-2xl">&times;</button>
         
         <div class="mt-12 mb-12 text-center">
             <div class="p-[2px] bg-gradient-to-tr from-blue-600 to-indigo-400 rounded-full mx-auto mb-4 w-20 h-20">
-                <img src="https://ui-avatars.com/api/?name=Saleeq+Sidheek&background=0D0D0D&color=fff&size=128" class="w-full h-full rounded-full object-cover border-2 border-zinc-900" alt="Avatar">
+                <img src="https://ui-avatars.com/api/?name=Saleeq+Sidheek&background=2563eb&color=fff&size=128" class="w-full h-full rounded-full object-cover border-2 border-white" alt="Avatar">
             </div>
-            <h3 class="text-xl font-bold text-white uppercase tracking-tighter">SALEEQ SIDHEEK</h3>
-            <p class="text-[10px] text-zinc-500 font-bold tracking-widest uppercase mt-2">Senior Auditor</p>
+            <h3 class="text-xl font-bold text-gray-900 uppercase tracking-tighter">SALEEQ SIDHEEK</h3>
+            <p class="text-[10px] text-gray-400 font-bold tracking-widest uppercase mt-2">Senior Auditor</p>
         </div>
 
         <div class="space-y-8">
-            <p class="text-[10px] font-bold text-zinc-600 uppercase tracking-widest text-center border-t border-white/5 pt-8">Menu</p>
+            <p class="text-[10px] font-bold text-gray-200 uppercase tracking-widest text-center border-t border-gray-50 pt-8">Menu</p>
             <nav class="flex flex-col gap-6 text-lg font-medium text-center">
-                <a href="/" class="text-zinc-300 hover:text-blue-400">About</a>
-                <a href="/experience" class="text-zinc-300 hover:text-blue-400">Experience</a>
-                <a href="/qualifications" class="text-white font-bold border-r-2 border-blue-500">Qualifications</a>
-                <a href="/projects" class="text-zinc-300 hover:text-blue-400">Projects</a>
+                <a href="/" class="text-gray-600 hover:text-blue-600">About</a>
+                <a href="/experience" class="text-gray-600 hover:text-blue-600">Experience</a>
+                <a href="/qualifications" class="text-gray-900 font-bold border-r-2 border-blue-600">Qualifications</a>
+                <a href="/projects" class="text-gray-600 hover:text-blue-600">Projects</a>
             </nav>
         </div>
     </div>
 
     <main class="max-w-6xl mx-auto px-6 pt-32 sm:pt-48 pb-20">
         <header class="mb-20 text-center md:text-left" data-aos="fade-up">
-            <h2 class="text-xs uppercase tracking-[0.4em] text-blue-500 font-bold mb-4">Educational Background</h2>
-            <h1 class="text-5xl sm:text-7xl font-extrabold text-white tracking-tighter">Academic <span class="text-zinc-800">Credentials</span></h1>
-            <p class="mt-6 text-zinc-400 max-w-2xl leading-relaxed mx-auto md:mx-0">
+            <h2 class="text-xs uppercase tracking-[0.4em] text-blue-600 font-bold mb-4">Educational Background</h2>
+            <h1 class="text-5xl sm:text-7xl font-extrabold text-gray-900 tracking-tighter">Academic <span class="text-gray-200">Credentials</span></h1>
+            <p class="mt-6 text-gray-500 max-w-2xl leading-relaxed mx-auto md:mx-0">
                 A solid academic foundation supporting my professional expertise in global finance and accounting standards.
             </p>
         </header>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
             <% qualifications.forEach((edu, index) => { %>
-                <div class="glass-card p-10 rounded-[3rem] group hover:scale-[1.02] <%= edu.isHighlight ? 'border-t-8 border-blue-600' : 'border-t-8 border-zinc-800' %>" 
+                <div class="glass-card p-10 rounded-[3rem] group <%= edu.isHighlight ? 'border-t-8 border-blue-600' : 'border-t-8 border-gray-100' %>" 
                      data-aos="zoom-in" 
                      data-aos-delay="<%= index * 100 %>">
                     
                     <div class="flex justify-between items-start mb-6">
-                        <span class="<%= edu.isHighlight ? 'text-blue-500' : 'text-zinc-500' %> font-bold text-[10px] tracking-widest uppercase bg-white/5 px-3 py-1 rounded-full">
+                        <span class="<%= edu.isHighlight ? 'text-blue-600 bg-blue-50' : 'text-gray-500 bg-gray-50' %> font-bold text-[10px] tracking-widest uppercase px-3 py-1 rounded-full">
                             <%= edu.level %>
                         </span>
-                        <span class="text-zinc-700 text-[10px] font-bold uppercase tracking-widest group-hover:text-zinc-400 transition-colors">
+                        <span class="text-gray-300 text-[10px] font-bold uppercase tracking-widest group-hover:text-gray-500 transition-colors">
                             <%= edu.duration %>
                         </span>
                     </div>
                     
-                    <h3 class="text-3xl font-bold text-white mt-4 mb-2 group-hover:text-blue-400 transition-colors leading-tight">
+                    <h3 class="text-3xl font-bold text-gray-900 mt-4 mb-2 group-hover:text-blue-600 transition-colors leading-tight">
                         <%= edu.title %>
                     </h3>
                     
-                    <div class="flex items-center gap-2 text-zinc-400 font-medium text-sm mb-6">
+                    <div class="flex items-center gap-2 text-gray-500 font-medium text-sm mb-6">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path d="M12 14l9-5-9-5-9 5 9 5z" />
                             <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
@@ -137,11 +149,11 @@
                         <%= edu.institution %>
                     </div>
 
-                    <div class="mt-8 pt-8 border-t border-white/5">
-                        <p class="text-zinc-500 text-sm leading-relaxed mb-4">
+                    <div class="mt-8 pt-8 border-t border-gray-50">
+                        <p class="text-gray-500 text-sm leading-relaxed mb-4">
                             <%= edu.description %>
                         </p>
-                        <div class="flex items-center gap-2 text-[10px] font-bold text-zinc-700 uppercase tracking-widest group-hover:text-zinc-500 transition-colors">
+                        <div class="flex items-center gap-2 text-[10px] font-bold text-gray-300 uppercase tracking-widest group-hover:text-gray-500 transition-colors">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                             </svg>
@@ -153,8 +165,8 @@
         </div>
     </main>
 
-    <footer class="py-20 border-t border-zinc-900 text-center">
-        <p class="text-zinc-800 text-[10px] uppercase tracking-[0.5em]">&copy; 2026 SALEEQ SIDHEEK</p>
+    <footer class="py-20 border-t border-gray-100 text-center bg-gray-50/50">
+        <p class="text-gray-300 text-[10px] uppercase tracking-[0.5em]">&copy; 2026 SALEEQ SIDHEEK</p>
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>

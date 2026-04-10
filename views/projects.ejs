@@ -10,11 +10,17 @@
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     
     <style>
-        :root { --accent: #3b82f6; --bg-dark: #050505; }
+        :root { 
+            --accent: #2563eb; 
+            --bg-light: #ffffff; 
+            --text-main: #1a1a1a;
+            --text-muted: #6b7280;
+            --border-color: #f3f4f6;
+        }
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: var(--bg-dark);
-            color: #e5e5e5;
+            background: var(--bg-light);
+            color: var(--text-main);
             overflow-x: hidden;
         }
 
@@ -22,16 +28,22 @@
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
             background: 
-                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
-                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.03) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(99, 102, 241, 0.03) 0%, transparent 40%);
             z-index: -1;
         }
 
         .glass-card { 
-            background: rgba(23, 23, 23, 0.4); 
-            backdrop-filter: blur(12px); 
-            border: 1px solid rgba(255, 255, 255, 0.05);
+            background: #ffffff;
+            border: 1px solid var(--border-color);
             transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05);
         }
         
         .nav-link-active::after {
@@ -43,39 +55,38 @@
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); 
         }
 
-        /* Detail Drawer Scrollbar */
         #detailDrawer::-webkit-scrollbar { width: 4px; }
-        #detailDrawer::-webkit-scrollbar-thumb { background: #333; border-radius: 10px; }
+        #detailDrawer::-webkit-scrollbar-thumb { background: #e5e7eb; border-radius: 10px; }
     </style>
 </head>
-<body class="antialiased">
+<body class="antialiased selection:bg-blue-100">
 
     <div class="bg-mesh"></div>
 
-    <nav class="fixed top-0 w-full z-40 bg-black/60 backdrop-blur-xl border-b border-white/5">
+    <nav class="fixed top-0 w-full z-40 bg-white/80 backdrop-blur-xl border-b border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex justify-between items-center">
             <button onclick="toggleSidebar()" class="flex items-center gap-3 group text-left focus:outline-none">
                 <div class="p-[2px] bg-gradient-to-tr from-blue-600 to-indigo-400 rounded-full transition-all duration-500 group-hover:rotate-180">
-                    <div class="bg-black rounded-full p-[1px]">
-                        <img src="https://ui-avatars.com/api/?name=Saleeq+Sidheek&background=0D0D0D&color=fff" 
+                    <div class="bg-white rounded-full p-[1px]">
+                        <img src="https://ui-avatars.com/api/?name=Saleeq+Sidheek&background=ffffff&color=1a1a1a" 
                              alt="S" class="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover">
                     </div>
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-bold tracking-tighter text-white text-sm sm:text-base uppercase leading-none">SALEEQ SIDHEEK</span>
-                    <span class="text-[7px] sm:text-[8px] text-zinc-500 font-bold tracking-[0.2em] uppercase mt-1">Portfolio 2026</span>
+                    <span class="font-bold tracking-tighter text-gray-900 text-sm sm:text-base uppercase leading-none">SALEEQ SIDHEEK</span>
+                    <span class="text-[7px] sm:text-[8px] text-gray-400 font-bold tracking-[0.2em] uppercase mt-1">Portfolio 2026</span>
                 </div>
             </button>
             
-            <div class="hidden md:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-400">
-                <a href="/home" class="relative py-1 hover:text-white transition">About</a>
-                <a href="/experience" class="relative py-1 hover:text-white transition">Experience</a>
-                <a href="/qualifications" class="relative py-1 hover:text-white transition">Qualifications</a>
-                <a href="/projects" class="relative py-1 text-white nav-link-active">Projects</a>
-                <a href="/contact" class="text-white border border-zinc-700 px-6 py-2 rounded-full hover:bg-white hover:text-black transition-all">Connect Me</a>
+            <div class="hidden md:flex items-center gap-10 text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
+                <a href="/home" class="relative py-1 hover:text-blue-600 transition">About</a>
+                <a href="/experience" class="relative py-1 hover:text-blue-600 transition">Experience</a>
+                <a href="/qualifications" class="relative py-1 hover:text-blue-600 transition">Qualifications</a>
+                <a href="/projects" class="relative py-1 text-gray-900 nav-link-active">Projects</a>
+                <a href="/contact" class="text-gray-900 border border-gray-200 px-6 py-2 rounded-full hover:bg-gray-900 hover:text-white transition-all">Connect Me</a>
             </div>
 
-            <button onclick="toggleSidebar()" class="md:hidden text-zinc-400 hover:text-white transition-colors focus:outline-none">
+            <button onclick="toggleSidebar()" class="md:hidden text-gray-500 hover:text-black transition-colors focus:outline-none">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
                 </svg>
@@ -83,22 +94,22 @@
         </div>
     </nav>
 
-    <div id="sidebarOverlay" onclick="closeAllPanels()" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-[50] opacity-0 invisible transition-opacity duration-300"></div>
+    <div id="sidebarOverlay" onclick="closeAllPanels()" class="fixed inset-0 bg-black/20 backdrop-blur-sm z-[50] opacity-0 invisible transition-opacity duration-300"></div>
     
-    <div id="profileSidebar" class="fixed top-0 right-0 h-full w-full max-w-[320px] bg-zinc-900 z-[60] translate-x-full border-l border-white/5 p-8 shadow-2xl">
-        <button onclick="toggleSidebar()" class="absolute top-6 right-6 text-zinc-500 hover:text-white text-2xl">&times;</button>
+    <div id="profileSidebar" class="fixed top-0 right-0 h-full w-full max-w-[320px] bg-white z-[60] translate-x-full border-l border-gray-100 p-8 shadow-2xl">
+        <button onclick="toggleSidebar()" class="absolute top-6 right-6 text-gray-400 hover:text-black text-2xl">&times;</button>
         <nav class="flex flex-col gap-6 text-lg font-medium text-center mt-20">
-            <a href="/home" class="text-zinc-300">About</a>
-            <a href="/experience" class="text-zinc-300">Experience</a>
-            <a href="/qualifications" class="text-zinc-300">Qualifications</a>
-            <a href="/projects" class="text-white font-bold border-r-2 border-blue-500">Projects</a>
-            <hr class="border-white/5 my-4">
-            <a href="/Saleeq_Sidheek_CV.pdf" download class="text-blue-500 text-sm uppercase tracking-widest font-bold italic">Download CV</a>
+            <a href="/home" class="text-gray-600 hover:text-blue-600">About</a>
+            <a href="/experience" class="text-gray-600 hover:text-blue-600">Experience</a>
+            <a href="/qualifications" class="text-gray-600 hover:text-blue-600">Qualifications</a>
+            <a href="/projects" class="text-gray-900 font-bold border-r-2 border-blue-600">Projects</a>
+            <hr class="border-gray-50 my-4">
+            <a href="/Saleeq_Sidheek_CV.pdf" download class="text-blue-600 text-sm uppercase tracking-widest font-bold">Download CV</a>
         </nav>
     </div>
 
-    <div id="detailDrawer" class="fixed top-0 right-0 h-full w-full max-w-[500px] bg-zinc-950 z-[70] translate-x-full border-l border-white/10 p-8 sm:p-12 overflow-y-auto shadow-2xl">
-        <button onclick="closeDetailDrawer()" class="text-zinc-500 hover:text-white text-xs font-bold uppercase tracking-widest mb-10 flex items-center gap-2">
+    <div id="detailDrawer" class="fixed top-0 right-0 h-full w-full max-w-[500px] bg-white z-[70] translate-x-full border-l border-gray-100 p-8 sm:p-12 overflow-y-auto shadow-2xl">
+        <button onclick="closeDetailDrawer()" class="text-gray-400 hover:text-black text-xs font-bold uppercase tracking-widest mb-10 flex items-center gap-2">
             <span>&larr;</span> Back to Projects
         </button>
         <div id="drawerContent"></div>
@@ -107,47 +118,47 @@
     <main class="max-w-5xl mx-auto px-6 pt-32 sm:pt-48 pb-20">
         <header class="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-8" data-aos="fade-up">
             <div>
-                <h2 class="text-xs uppercase tracking-[0.4em] text-blue-500 font-bold mb-4">Strategic Engagements</h2>
-                <h1 class="text-5xl sm:text-7xl font-extrabold text-white tracking-tighter">Project <span class="text-zinc-800">Portfolio</span></h1>
+                <h2 class="text-xs uppercase tracking-[0.4em] text-blue-600 font-bold mb-4">Strategic Engagements</h2>
+                <h1 class="text-5xl sm:text-7xl font-extrabold text-gray-900 tracking-tighter">Project <span class="text-gray-200">Portfolio</span></h1>
             </div>
             
-            <div class="glass-card rounded-2xl p-6 border-blue-500/20 flex flex-col items-center justify-center text-center">
-                <span class="text-3xl font-bold text-white tracking-tighter">15+</span>
-                <span class="text-[8px] text-zinc-500 font-bold uppercase tracking-widest mt-1">Audit Engagements</span>
+            <div class="glass-card rounded-2xl p-6 border-blue-100 flex flex-col items-center justify-center text-center">
+                <span class="text-3xl font-bold text-gray-900 tracking-tighter">15+</span>
+                <span class="text-[8px] text-gray-400 font-bold uppercase tracking-widest mt-1">Audit Engagements</span>
             </div>
         </header>
 
-        <div class="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-zinc-800 before:to-transparent">
+        <div class="relative space-y-12 before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-gray-100 before:to-transparent">
             
             <% projects.forEach((project, index) => { %>
                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group" data-aos="fade-up" data-aos-delay="<%= index * 100 %>">
                     
-                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-zinc-800 bg-zinc-900 text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
-                        <div class="w-2 h-2 rounded-full <%= project.isCurrent ? 'bg-blue-500 animate-pulse' : 'bg-zinc-600' %>"></div>
+                    <div class="flex items-center justify-center w-10 h-10 rounded-full border border-gray-100 bg-white text-gray-900 shadow-sm shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                        <div class="w-2 h-2 rounded-full <%= project.isCurrent ? 'bg-blue-600 animate-pulse' : 'bg-gray-300' %>"></div>
                     </div>
 
-                    <div class="w-[calc(100%-4rem)] md:w-[45%] glass-card p-6 sm:p-8 rounded-[2rem] hover:translate-y-[-5px]">
+                    <div class="w-[calc(100%-4rem)] md:w-[45%] glass-card p-6 sm:p-8 rounded-[2rem]">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                            <time class="text-[10px] font-bold uppercase tracking-widest text-blue-500"><%= project.duration %></time>
-                            <span class="px-2 py-1 bg-white/5 text-zinc-400 text-[8px] font-bold uppercase rounded"><%= project.client %></span>
+                            <time class="text-[10px] font-bold uppercase tracking-widest text-blue-600"><%= project.duration %></time>
+                            <span class="px-2 py-1 bg-gray-50 text-gray-500 text-[8px] font-bold uppercase rounded"><%= project.client %></span>
                         </div>
                         
-                        <h3 class="text-2xl font-bold text-white mb-1 group-hover:text-blue-400 transition-colors"><%= project.name %></h3>
-                        <p class="text-zinc-500 text-sm mb-4"><%= project.location %></p>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors"><%= project.name %></h3>
+                        <p class="text-gray-400 text-sm mb-4"><%= project.location %></p>
                         
-                        <p class="text-zinc-400 text-xs leading-relaxed mb-6 italic line-clamp-2">
+                        <p class="text-gray-500 text-xs leading-relaxed mb-6 italic line-clamp-2">
                             <%= project.description %>
                         </p>
 
                         <button 
                             onclick='openDetailDrawer(<%- JSON.stringify(project) %>)'
-                            class="text-[10px] font-bold uppercase tracking-widest text-white border-b border-blue-500 pb-1 hover:text-blue-500 transition-all">
+                            class="text-[10px] font-bold uppercase tracking-widest text-gray-900 border-b border-blue-600 pb-1 hover:text-blue-600 transition-all">
                             View Analysis &rarr;
                         </button>
                         
                         <div class="mt-6 flex flex-wrap gap-2">
                             <% project.metrics.slice(0, 3).forEach(skill => { %>
-                                <span class="text-[8px] bg-blue-500/5 border border-blue-500/10 text-blue-400 px-2 py-1 rounded uppercase font-bold tracking-tighter">
+                                <span class="text-[8px] bg-blue-50 text-blue-600 px-2 py-1 rounded uppercase font-bold tracking-tighter">
                                     <%= skill %>
                                 </span>
                             <% }) %>
@@ -157,6 +168,10 @@
             <% }) %>
         </div>
     </main>
+
+    <footer class="py-20 border-t border-gray-100 text-center bg-gray-50/50">
+        <p class="text-gray-300 text-[10px] uppercase tracking-[0.5em]">&copy; 2026 SALEEQ SIDHEEK</p>
+    </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
@@ -176,31 +191,31 @@
             const overlay = document.getElementById('sidebarOverlay');
 
             content.innerHTML = `
-                <span class="text-blue-500 text-[10px] font-bold uppercase tracking-widest">${project.client}</span>
-                <h2 class="text-4xl font-bold text-white mt-2 mb-6 tracking-tighter">${project.name}</h2>
+                <span class="text-blue-600 text-[10px] font-bold uppercase tracking-widest">${project.client}</span>
+                <h2 class="text-4xl font-bold text-gray-900 mt-2 mb-6 tracking-tighter">${project.name}</h2>
                 
                 <div class="space-y-8">
                     <div>
-                        <h4 class="text-zinc-500 text-[10px] font-bold uppercase tracking-widest mb-3">Professional Summary</h4>
-                        <p class="text-zinc-300 leading-relaxed text-sm">${project.description}</p>
+                        <h4 class="text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-3">Professional Summary</h4>
+                        <p class="text-gray-600 leading-relaxed text-sm">${project.description}</p>
                     </div>
 
-                    <div class="glass-card p-6 rounded-2xl bg-white/5">
-                        <h4 class="text-blue-500 text-[10px] font-bold uppercase tracking-widest mb-4">Key Outcomes</h4>
+                    <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
+                        <h4 class="text-blue-600 text-[10px] font-bold uppercase tracking-widest mb-4">Key Outcomes</h4>
                         <ul class="space-y-4">
                             ${project.highlights.map(h => `
-                                <li class="flex gap-3 text-xs text-zinc-400 leading-relaxed">
-                                    <span class="text-blue-500">¬</span> ${h}
+                                <li class="flex gap-3 text-xs text-gray-500 leading-relaxed">
+                                    <span class="text-blue-600 font-bold">¬</span> ${h}
                                 </li>
                             `).join('')}
                         </ul>
                     </div>
 
                     <div>
-                        <h4 class="text-zinc-500 text-[10px] font-bold uppercase tracking-widest mb-3">Competencies Applied</h4>
+                        <h4 class="text-gray-400 text-[10px] font-bold uppercase tracking-widest mb-3">Competencies Applied</h4>
                         <div class="flex flex-wrap gap-2">
                             ${project.metrics.map(m => `
-                                <span class="px-3 py-1 bg-zinc-800 rounded-full text-[9px] text-zinc-300 font-bold uppercase">${m}</span>
+                                <span class="px-3 py-1 bg-white border border-gray-200 rounded-full text-[9px] text-gray-600 font-bold uppercase">${m}</span>
                             `).join('')}
                         </div>
                     </div>
@@ -210,12 +225,14 @@
             drawer.classList.remove('translate-x-full');
             overlay.classList.remove('invisible');
             overlay.classList.remove('opacity-0');
+            document.body.style.overflow = 'hidden';
         }
 
         function closeDetailDrawer() {
             document.getElementById('detailDrawer').classList.add('translate-x-full');
             document.getElementById('sidebarOverlay').classList.add('invisible');
             document.getElementById('sidebarOverlay').classList.add('opacity-0');
+            document.body.style.overflow = 'auto';
         }
 
         function closeAllPanels() {
